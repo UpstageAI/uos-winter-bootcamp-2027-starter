@@ -56,8 +56,8 @@ def agent_node(state: dict) -> dict:
     """[Day 3] 검색 근거와 app/tools.py 도구를 조합해 답변합니다.
 
     # TODO(Day 3):
-    # - [Spec] get_llm("pro").bind_tools([my_custom_tool]) 호출 + messages 대화 이력 및 ToolMessage 재진입 처리
-    # - [Spec EN] Bind [my_custom_tool] to Solar Pro 4, trim history safely, and return assistant messages
+    # - [Spec] get_llm("mini").bind_tools([my_custom_tool]) 호출 + messages 대화 이력 및 ToolMessage 재진입 처리 (Day 4 라우팅 시 pro 전환 가능)
+    # - [Spec EN] Bind [my_custom_tool] to Solar Mini 4.5 (default, switchable to Solar Pro 4 on Day 4), trim history safely, and return assistant messages
     # - [Repro] python3 labs/error3_tool_loop.py 실행으로 장애 도구 무한 루프 위험 먼저 확인
     # - [Verify] uv run python -m unittest tests/test_contracts.py -v (ToolNode·tools_condition 연결 확인)
     # - [Agentic Tip] 그래프 호출부 config에는 항상 recursion_limit 상한을 함께 지정하세요.

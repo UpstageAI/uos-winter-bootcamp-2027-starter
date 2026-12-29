@@ -31,7 +31,7 @@ uv run uvicorn app.server:app --host 0.0.0.0 --port 7860
 
 | 폴더 / 파일 | 역할 | 일차별 구현 · 개인 주제 확장 포인트 |
 |---|---|---|
-| `app/llm.py` · `app/schemas.py` · `app/prompts.py` | LLM 호출 · 입출력 계약 · 프롬프트/키워드 | **Day 1:** Solar Pro 4 / Mini 4.5(`solar-mini-4-5`) 계약 + 내 주제 프롬프트 |
+| `app/llm.py` · `app/schemas.py` · `app/prompts.py` | LLM 호출 · 입출력 계약 · 프롬프트/키워드 | **Day 1:** Solar Mini 4.5(`solar-mini-4-5`, 기본) / Solar Pro 4(Day 4 모델 라우팅 비교) 계약 + 내 주제 프롬프트 |
 | `app/rag.py` · `scripts/parse_pdf.py` · `data/docs/` | 문서 파싱 · Chroma 검색 · 도메인 문서 | **Day 2:** 표 포함 PDF 파싱(`Document Parse`) + 내 문서 2-3건 (`rag.py` 확장 가능) |
 | `app/tools.py` · `app/graph.py` | `@tool` 3종 템플릿 · LangGraph StateGraph | **Day 3:** ToolNode 루프·안전장치(`# TODO`) + 나만의 도구 1개 (`tool` 직행 분기 + `tests/test_my_tool.py` 3케이스 TDD) |
 | `app/guardrails.py` · `app/evaluate.py` · `data/eval_cases.json` | 보안 가드레일 · 5문항 자동 평가 | **Day 4:** PII/인젝션 차단(`# TODO`) + 내 5문항 Before/After 개선(`--judge` 지원) |

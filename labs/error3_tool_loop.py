@@ -50,7 +50,7 @@ def run_demo() -> dict:
 
 
 def run_live(query: str) -> None:
-    """실제 Solar Pro 4 + bind_tools 상태에서 장애 도구 반환 시 복구 응답을 확인합니다."""
+    """실제 Solar Mini 4.5 + bind_tools 상태에서 장애 도구 반환 시 복구 응답을 확인합니다."""
     from langchain_core.tools import tool
     from langgraph.graph import END, START, MessagesState, StateGraph
     from langgraph.prebuilt import ToolNode, tools_condition
@@ -61,7 +61,7 @@ def run_live(query: str) -> None:
         """학사 시스템 상태를 조회한다."""
         return "TOOL_UNAVAILABLE: 연결 시간 초과. 재시도를 중단하고 학생처 문의를 안내하세요."
 
-    llm = get_llm("pro").bind_tools([flaky_tool])
+    llm = get_llm("mini").bind_tools([flaky_tool])
     graph = StateGraph(MessagesState)
     graph.add_node("agent", lambda s: {"messages": [llm.invoke(s["messages"])]})
     graph.add_node("tools", ToolNode([flaky_tool]))
@@ -75,7 +75,7 @@ def run_live(query: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Day 3 오류 #3 재현")
-    parser.add_argument("--live", action="store_true", help="실제 Solar Pro 4 ToolNode 실행")
+    parser.add_argument("--live", action="store_true", help="실제 Solar Mini 4.5 ToolNode 실행")
     parser.add_argument("--query", default="학사 시스템에서 내 장학금 상태 조회해줘")
     args = parser.parse_args()
     if args.live:
