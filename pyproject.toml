@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uos-agent-template"
+version = "0.1.0"
+description = "2027 서울시립대 겨울학교 AI 에이전트 부트캠프 교육용 통합 템플릿"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.9.0",
+    "langchain-core>=0.3.20",
+    "langchain-upstage>=0.7.0",
+    "langgraph>=1.3.0",
+    "langsmith>=0.2.0",
+    "chromadb>=0.5.20",
+    "fastmcp>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "gradio>=5.0.0,<6.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
