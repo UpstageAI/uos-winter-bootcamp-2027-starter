@@ -37,7 +37,7 @@ uv run uvicorn app.server:app --host 0.0.0.0 --port 7860
 | `app/guardrails.py` · `app/evaluate.py` · `data/eval_cases.json` | 보안 가드레일 · 5문항 자동 평가 | **Day 4:** PII/인젝션 차단(`# TODO`) + 내 5문항 Before/After 개선(`--judge` 지원) |
 | `app/server.py` · `app/ui_config.py` · `Dockerfile` | FastAPI(SSE) + Gradio 5 · 배포 이미지 | **Day 5:** UID 1000 Docker + 시간당 호출 상한 + 웹 마운트 -> HuggingFace Spaces 배포 |
 | `labs/` | **대표 오류 4종(`error1-4`, `--live`) + 오전 데모 3종** | `demo_hitl.py` · `demo_multi_agent.py` · `demo_fastmcp.py` 포함 |
-| `docs/stretch-cards.md` | **일차별 심화 확장 카드** | 기본 진도 조기 완료 시 추가 도전 과제 5종 |
+| `docs/design-sheet-template.md` · `docs/stretch-cards.md` | **1페이지 설계서 양식 · 심화 카드** | Day 1 서비스 설계서 초안 양식 + 조기 완료 시 추가 도전 과제 5종 |
 | `checkpoints/` · `scripts/recover.py` · `scripts/make_starter.py` | 복구 스냅샷 (`day1-4`) · Starter 생성기 | 진도 지연 시 `python3 scripts/recover.py dayN`으로 `app/` 코어만 복구 |
 | `AGENTS.md` | **AI 코딩 협업 규칙 (`Spec/Verify-First`)** | AI 코딩 도구 사용 시 지켜야 할 스택·계약·검증 규칙 |
 

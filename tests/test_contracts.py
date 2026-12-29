@@ -113,6 +113,7 @@ class DomainAgnosticContractTest(unittest.TestCase):
         self.assertIn("[Spec]", graph_src)
         self.assertIn("[Spec EN]", graph_src)
         self.assertTrue((ROOT / "AGENTS.md").exists())
+        self.assertTrue((ROOT / "docs" / "design-sheet-template.md").exists())
 
     def test_checkpoints_recover_and_starter_export(self):
         for stage in ("day1", "day2", "day3", "day4"):
