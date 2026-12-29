@@ -80,6 +80,7 @@ app_port: 7860
 
 - **서비스 이름:** (예: 서울시립대 장학금 자격 안내 Agent)
 - **HuggingFace Spaces URL:** `https://huggingface.co/spaces/<아이디>/<저장소명>`
+- **최종 웹 갤러리 아카이브 제출(선택):** <https://github.com/UpstageAI/uos-winter-bootcamp-2027-projects> (`projects/uosNN-project-name/` PR)
 - **내가 바꾼 핵심 요소 (`app/` · `data/`):**
   1. `app/prompts.py` · `data/docs/`: 내 서비스 도메인과 참고 문서 2-3건
   2. `app/tools.py`: 나만의 `@tool` 1개 (필요 시 `app/rag.py` · `app/graph.py` 확장)
