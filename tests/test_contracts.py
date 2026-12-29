@@ -101,10 +101,10 @@ class DomainAgnosticContractTest(unittest.TestCase):
 
         server_src = (ROOT / "app" / "server.py").read_text(encoding="utf-8")
         self.assertIn("def create_app(", server_src)
+        self.assertIn('RedirectResponse(url="/ui")', server_src)
+        self.assertIn("Cache-Control", server_src)
         self.assertIn("_is_rate_limited", server_src)
-        if "NotImplementedError" not in server_src:
-            self.assertIn('RedirectResponse(url="/ui")', server_src)
-            self.assertIn("Cache-Control", server_src)
+        self.assertNotIn("NotImplementedError", server_src)
 
         graph_src = (ROOT / "app" / "graph.py").read_text(encoding="utf-8")
         self.assertIn("ToolNode", graph_src)
@@ -144,8 +144,11 @@ class DomainAgnosticContractTest(unittest.TestCase):
                 self.assertFalse((starter_dir / "scripts" / "make_starter.py").exists())
                 llm_src = (starter_dir / "app" / "llm.py").read_text(encoding="utf-8")
                 rag_starter = (starter_dir / "app" / "rag.py").read_text(encoding="utf-8")
+                server_starter = (starter_dir / "app" / "server.py").read_text(encoding="utf-8")
                 self.assertIn("NotImplementedError", llm_src)
                 self.assertIn("NotImplementedError", rag_starter)
+                self.assertNotIn("NotImplementedError", server_starter)
+                self.assertIn('RedirectResponse(url="/ui")', server_starter)
 
 
 if __name__ == "__main__":

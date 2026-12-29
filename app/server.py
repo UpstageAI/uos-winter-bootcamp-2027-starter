@@ -48,7 +48,65 @@ def create_app() -> FastAPI:
     # - [Verify] uv run python -m unittest tests/test_contracts.py -v 및 배포 후 공개 URL 응답·키 미노출 확인
     # - [Agentic Tip] Gradio 대신 Streamlit으로 바꾸려면 app/server.py와 Dockerfile CMD만 조정하세요.
     """
-    raise NotImplementedError("TODO(Day 5): FastAPI SSE + Gradio 마운트 코드를 점검·완성하세요.")
+    fastapi_app = FastAPI(title=APP_TITLE)
+    graph = build_langgraph()
+
+    @fastapi_app.get("/")
+    def root():
+        return RedirectResponse(url="/ui")
+
+    @fastapi_app.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    @fastapi_app.post("/chat")
+    async def chat_sse(req: ChatRequest, request: Request):
+        client_ip = request.client.host if request.client else req.session_id
+        if _is_rate_limited(f"api:{client_ip}"):
+            raise HTTPException(status_code=429, detail="시간당 요청 한도를 초과했습니다. 잠시 후 다시 시도하세요.")
+
+        async def event_stream():
+            config = {"configurable": {"thread_id": req.session_id}, "recursion_limit": 8}
+            last_answer = ""
+            try:
+                async for update in graph.astream({"user_query": req.message}, config=config, stream_mode="updates"):
+                    for node_name, node_out in update.items():
+                        if isinstance(node_out, dict) and node_out.get("answer"):
+                            last_answer = str(node_out["answer"])
+                        yield f"data: [{node_name}] 완료\n\n"
+                for line in last_answer.splitlines():
+                    yield f"data: {line}\n\n"
+            except Exception as exc:
+                yield f"data: [오류] {exc}\n\n"
+
+        return StreamingResponse(
+            event_stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+
+    def gradio_reply(message: str, history: list, request: gr.Request = None) -> str:
+        session_id = request.session_hash if request else "gradio-session"
+        if _is_rate_limited(f"ui:{session_id}"):
+            return "안내: 시간당 체험 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."
+        try:
+            res = graph.invoke(
+                {"user_query": message},
+                config={"configurable": {"thread_id": session_id}, "recursion_limit": 8},
+            )
+            return res.get("answer", "응답을 생성하지 못했습니다.")
+        except Exception as exc:
+            return f"일시적인 처리 오류가 발생했습니다. 질문을 다시 입력해 주세요. ({exc.__class__.__name__})"
+
+    demo = gr.ChatInterface(
+        fn=gradio_reply,
+        type="messages",
+        title=APP_TITLE,
+        description=APP_DESC,
+        examples=EXAMPLE_QUESTIONS,
+        concurrency_limit=2,
+    )
+    return gr.mount_gradio_app(fastapi_app, demo, path="/ui")
 
 
 app = create_app()
